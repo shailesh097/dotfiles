@@ -25,43 +25,49 @@ require("lazy").setup({
   { import = "plugins" },
 }, lazy_config)
 
-
 -- load theme
 dofile(vim.g.base46_cache .. "defaults")
 dofile(vim.g.base46_cache .. "statusline")
 
 require "options"
-require "nvchad.autocmds"
+require "autocmds"
 
 vim.schedule(function()
   require "mappings"
 end)
 
-
 --------------------------------------------------------------
---                My custom Init settings					-- 
+--                My custom Init settings					--
 --------------------------------------------------------------
 
 -- autoformat on save for go files
 vim.api.nvim_create_autocmd("BufWritePre", {
-	pattern = "*.go",
-	callback = function ()
-		vim.lsp.buf.format()
-	end,
+  pattern = "*.go",
+  callback = function()
+    vim.lsp.buf.format()
+  end,
 })
 
 -- Autoformat HTML/CSS on save
 vim.api.nvim_create_autocmd("BufWritePre", {
-    pattern = { "*.html", "*.css" },
-    callback = function ()
-        vim.lsp.buf.format()
-    end,
+  pattern = { "*.html", "*.css" },
+  callback = function()
+    vim.lsp.buf.format()
+  end,
 })
 
 -- Autoformat python files on save
 vim.api.nvim_create_autocmd("BufWritePre", {
-	pattern = "*.py",
-	callback = function ()
-		vim.lsp.buf.format()
-	end,
+  pattern = "*.py",
+  callback = function()
+    vim.lsp.buf.format()
+  end,
+})
+
+-- Autoformat yaml files on save
+vim.api.nvim_create_autocmd("BufWritePre", {
+  pattern = "*.yaml",
+  callback = function()
+    vim.lsp.buf.format()
+  end,
 })

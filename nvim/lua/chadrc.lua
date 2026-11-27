@@ -12,18 +12,18 @@ M.base46 = {
 	-- 	Comment = { italic = true },
 	-- 	["@comment"] = { italic = true },
 	-- },
-	hl_override = {
-		["@punctuation.bracket"] = { fg = "#c2c2c2" }, -- White Brackets
-				-- ["@punctuation.delimiter"] = { fg = "#ffffff" }, -- White delimiters (optional)
-	}
-}
 
+  hl_override = {
+      ["@punctuation.bracket"] = { fg = "#c2c2c2" }, -- White Brackets
+          -- ["@punctuation.delimiter"] = { fg = "#ffffff" }, -- White delimiters (optional)
+  }
+}
 
 -- M.nvdash = { load_on_startup = true }
 -- M.ui = {
 --       tabufline = {
 --          lazyload = false
 --      }
---}
+-- }
 
 return M
